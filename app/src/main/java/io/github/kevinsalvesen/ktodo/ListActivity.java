@@ -72,8 +72,8 @@ public final class ListActivity extends Activity {
 
     private void render() {
         rows.removeAllViews();
-        for (String text : list.open) {
-            addItem(text, false);
+        for (int i = 0; i < list.open.size(); i++) {
+            addItem(i, false);
         }
         int done = list.done.size();
         if (done == 0) {
@@ -95,13 +95,19 @@ public final class ListActivity extends Activity {
         });
         rows.addView(header);
         if (!Store.completedCollapsed) {
-            for (String text : list.done) {
-                addItem(text, true);
+            for (int i = 0; i < list.done.size(); i++) {
+                addItem(i, true);
             }
         }
     }
 
-    private void addItem(String text, boolean done) {
+    /** Items are identified by their position, so identical texts stay apart. */
+    private ArrayList<String> items(boolean done) {
+        return done ? list.done : list.open;
+    }
+
+    private void addItem(int index, boolean done) {
+        String text = items(done).get(index);
         CheckBox box = new CheckBox(this);
         box.setText(text);
         box.setTextSize(18);
@@ -117,56 +123,49 @@ public final class ListActivity extends Activity {
             box.setTextColor(0xFF80868B);
         }
         box.setOnCheckedChangeListener((v, checked) -> {
-            if (checked) {
-                list.open.remove(text);
-                list.done.add(0, text);
-            } else {
-                list.done.remove(text);
-                list.open.add(0, text);
-            }
+            items(done).remove(index);
+            items(checked).add(0, text);
             Store.save();
             // Rebuild after the tick has been drawn, not inside its callback.
             rows.post(this::render);
         });
         box.setOnLongClickListener(v -> {
-            showItemActions(text, done);
+            showItemActions(index, done);
             return true;
         });
         rows.addView(box, params);
     }
 
-    private void showItemActions(String text, boolean done) {
+    private void showItemActions(int index, boolean done) {
+        String text = items(done).get(index);
         new AlertDialog.Builder(this)
                 .setTitle(text)
                 .setItems(new CharSequence[] {getText(R.string.rename), getText(R.string.delete)},
                         (d, which) -> {
                             if (which == 0) {
-                                rename(text, done);
+                                rename(index, done);
                             } else {
-                                confirmDelete(text, done);
+                                confirmDelete(index, done);
                             }
                         })
                 .show();
     }
 
-    private void rename(String text, boolean done) {
-        Ui.askText(this, R.string.rename_item, text, R.string.rename, name -> {
-            ArrayList<String> items = done ? list.done : list.open;
-            int index = items.indexOf(text);
-            if (index >= 0) {
-                items.set(index, name);
-                Store.save();
-                render();
-            }
-        });
+    private void rename(int index, boolean done) {
+        Ui.askText(this, R.string.rename_item, items(done).get(index), R.string.rename,
+                name -> {
+                    items(done).set(index, name);
+                    Store.save();
+                    render();
+                });
     }
 
-    private void confirmDelete(String text, boolean done) {
+    private void confirmDelete(int index, boolean done) {
         new AlertDialog.Builder(this)
-                .setTitle(getString(R.string.delete_item_title, text))
+                .setTitle(getString(R.string.delete_item_title, items(done).get(index)))
                 .setNegativeButton(android.R.string.cancel, null)
                 .setPositiveButton(R.string.delete, (d, which) -> {
-                    (done ? list.done : list.open).remove(text);
+                    items(done).remove(index);
                     Store.save();
                     render();
                 })
