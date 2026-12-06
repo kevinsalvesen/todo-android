@@ -24,7 +24,7 @@ with R8 and unused resources are removed.
 | Minimum Android version | 8.0 (API level 26) |
 | Target Android version | 16 (API level 36) |
 | Theme | Built-in `@android:style/Theme.Material.Light` |
-| Release APK size | about 8 kilobytes (8,272 bytes) |
+| Release APK size | about 15 kilobytes (15,108 bytes) |
 
 ## Build
 
