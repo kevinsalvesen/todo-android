@@ -41,8 +41,18 @@ final class Ui {
         view.setBackgroundResource(value.resourceId);
     }
 
-    /** Colour of the title bar (a dark teal). */
-    static final int BAR_COLOR = 0xFF00695C;
+    /**
+     * A colour from the current theme, for example
+     * {@code android.R.attr.textColorSecondary}. The theme is light or dark
+     * to match the device, so colours read this way suit both.
+     */
+    static int themeColor(Activity activity, int attr) {
+        TypedValue value = new TypedValue();
+        activity.getTheme().resolveAttribute(attr, value, true);
+        return value.resourceId != 0
+                ? activity.getColorStateList(value.resourceId).getDefaultColor()
+                : value.data;
+    }
 
     /**
      * Builds a screen: a coloured title bar, then {@code content} filling the
@@ -56,9 +66,11 @@ final class Ui {
      */
     static LinearLayout screen(Activity activity, CharSequence title, boolean back,
             View content, TextView action) {
+        // Teal, darker in dark mode (res/values-night/colors.xml).
+        int barColor = activity.getColor(R.color.bar);
         LinearLayout bar = new LinearLayout(activity);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(BAR_COLOR);
+        bar.setBackgroundColor(barColor);
         int pad = dp(activity, 16);
         bar.setMinimumHeight(dp(activity, 64));
         bar.setPadding(back ? 0 : pad, 0, action == null ? pad : 0, 0);
@@ -88,7 +100,7 @@ final class Ui {
         root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
 
         Window window = activity.getWindow();
-        window.setStatusBarColor(BAR_COLOR);
+        window.setStatusBarColor(barColor);
         if (Build.VERSION.SDK_INT >= 35) {
             root.setOnApplyWindowInsetsListener((view, insets) -> {
                 Insets bars = insets.getInsets(

@@ -77,7 +77,7 @@ public final class MainActivity extends Activity {
             TextView name = new TextView(this);
             name.setText(list.name);
             name.setTextSize(18);
-            name.setTextColor(0xFF202124);
+            name.setTextColor(Ui.themeColor(this, android.R.attr.textColorPrimary));
             row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
 
             TextView count = new TextView(this);

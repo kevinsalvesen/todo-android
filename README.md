@@ -23,6 +23,8 @@ with R8 and unused resources are removed.
   done key to add an item (the keyboard stays open for the next one).
 - Tick an item to move it to the collapsible **Completed** section; untick
   it there to move it back. Long-press an item to delete it.
+- Light or dark: the app follows the device's dark mode setting (Android 10
+  and newer) and switches as soon as it changes.
 - Everything is saved after each change to one small private file, written
   atomically with the framework's `AtomicFile`.
 
@@ -31,7 +33,7 @@ with R8 and unused resources are removed.
 | Language | Java 17 |
 | Minimum Android version | 8.0 (API level 26) |
 | Target Android version | 16 (API level 36) |
-| Theme | Built-in `@android:style/Theme.Material.Light` |
+| Theme | Built-in `Theme.Material.Light`, or `Theme.Material` in dark mode |
 | Release APK size | about 15 kilobytes (15,608 bytes) |
 
 ## Build
