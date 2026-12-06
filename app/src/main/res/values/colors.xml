@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Title bar: a dark teal. -->
+    <color name="bar">#FF00695C</color>
+</resources>

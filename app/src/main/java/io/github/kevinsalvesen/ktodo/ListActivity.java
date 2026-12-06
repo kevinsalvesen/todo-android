@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.graphics.Paint;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
@@ -83,9 +82,7 @@ public final class ListActivity extends Activity {
         header.setText(getString(Store.completedCollapsed
                 ? R.string.completed_collapsed : R.string.completed_expanded, done));
         header.setTextSize(16);
-        TypedValue accent = new TypedValue();
-        getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
-        header.setTextColor(accent.data);
+        header.setTextColor(Ui.themeColor(this, android.R.attr.colorAccent));
         int pad = Ui.dp(this, 16);
         header.setPadding(pad, pad, pad, pad);
         Ui.makeTappable(header);
@@ -120,7 +117,7 @@ public final class ListActivity extends Activity {
         box.setChecked(done);
         if (done) {
             box.setPaintFlags(box.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-            box.setTextColor(0xFF80868B);
+            box.setTextColor(Ui.themeColor(this, android.R.attr.textColorSecondary));
         }
         box.setOnCheckedChangeListener((v, checked) -> {
             items(done).remove(index);
