@@ -7,6 +7,7 @@
     <string name="create">Create</string>
     <string name="rename">Rename</string>
     <string name="rename_list">Rename list</string>
+    <string name="rename_item">Rename item</string>
     <string name="delete">Delete</string>
     <string name="delete_list_title">Delete “%1$s”?</string>
     <string name="delete_list_message">The list and all its items will be deleted.</string>
