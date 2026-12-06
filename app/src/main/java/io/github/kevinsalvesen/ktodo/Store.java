@@ -1,4 +1,4 @@
-package io.github.kevinsalvesen.todo;
+package io.github.kevinsalvesen.ktodo;
 
 import android.content.Context;
 import android.util.AtomicFile;

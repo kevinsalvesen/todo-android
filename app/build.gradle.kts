@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "io.github.kevinsalvesen.todo"
+    namespace = "io.github.kevinsalvesen.ktodo"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.kevinsalvesen.todo"
+        applicationId = "io.github.kevinsalvesen.ktodo"
         // Android 8.0: lets the launcher icon be a vector adaptive icon with
         // no bitmap fallbacks.
         minSdk = 26
