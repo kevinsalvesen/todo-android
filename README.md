@@ -1,6 +1,14 @@
-# todo-android
+# ktodo
 
-Lean TODO app for Android.
+Lean to-do app for Android.
+
+**Install:** open
+[ktodo.apk](https://github.com/kevinsalvesen/todo-android/releases/latest/download/ktodo.apk)
+on your phone and allow your browser to install apps when Android asks.
+Every push to `main` publishes a new
+[release](https://github.com/kevinsalvesen/todo-android/releases), signed
+with the same key, so a new version installs over the old one and keeps
+your lists.
 
 The goal is an app that is as small and fast as possible. It uses only the
 Android framework: no AndroidX, AppCompat, Material Components, Compose,
@@ -36,9 +44,12 @@ Development Kit), for example from Android Studio.
 # -> app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with the debug key so it installs for testing.
-Set up a real signing configuration in `app/build.gradle.kts` before
-publishing.
+Local builds are signed with the debug key. Published builds are signed in
+GitHub Actions with the release key, read from two repository secrets:
+`KTODO_KEYSTORE_BASE64` (the PKCS 12 keystore, base64-encoded; key alias
+`ktodo`) and `KTODO_KEYSTORE_PASSWORD` (used for both keystore and key). Keep
+a copy of the keystore: without it, later builds cannot update an installed
+app.
 
 ## Keeping it small
 

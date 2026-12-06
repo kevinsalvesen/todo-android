@@ -15,8 +15,26 @@ android {
         // no bitmap fallbacks.
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // Continuous integration passes the build number, so each published
+        // APK has a higher version code and installs as an update.
+        val build = (findProperty("buildNumber") as String?)?.toInt() ?: 1
+        versionCode = build
+        versionName = "0.1.$build"
+    }
+
+    // Release key for published builds. Continuous integration writes the
+    // keystore from GitHub secrets and points these variables at it; local
+    // builds without them fall back to the debug key.
+    val releaseKeystore = System.getenv("KTODO_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("KTODO_KEYSTORE_PASSWORD")
+                keyAlias = "ktodo"
+                keyPassword = System.getenv("KTODO_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -28,9 +46,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Signed with the debug key so the release APK installs for
-            // testing. Replace with a real signing config before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 
