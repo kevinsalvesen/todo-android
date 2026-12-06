@@ -1,4 +1,4 @@
-package io.github.kevinsalvesen.todo;
+package io.github.kevinsalvesen.ktodo;
 
 import android.app.Activity;
 import android.app.AlertDialog;

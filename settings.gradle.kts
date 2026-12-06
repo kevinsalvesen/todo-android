@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "todo-android"
+rootProject.name = "ktodo"
 include(":app")
