@@ -13,7 +13,7 @@ with R8 and unused resources are removed.
 | Minimum Android version | 8.0 (API level 26) |
 | Target Android version | 16 (API level 36) |
 | Theme | Built-in `@android:style/Theme.Material.Light` |
-| Release APK size | about 8 kilobytes |
+| Release APK size | about 8 kilobytes (8,272 bytes) |
 
 ## Build
 
@@ -34,6 +34,10 @@ publishing.
 - Build views in code or with framework widgets; avoid XML layouts where
   code is just as clear.
 - Use vector drawables, not bitmaps.
+- Keep `enableKotlin = false` in `app/build.gradle.kts` while the app is
+  Java-only: the Android Gradle Plugin's built-in Kotlin support otherwise
+  adds the Kotlin standard library, which made the APK 21.6 kilobytes.
 - Think twice before adding any entry under `dependencies { }`: a single
   AndroidX library can add hundreds of kilobytes.
-- The GitHub Actions workflow reports the release APK size on every push.
+- The GitHub Actions workflow reports the release APK size and lists its
+  contents in the job summary on every push.

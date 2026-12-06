@@ -34,6 +34,11 @@ android {
         }
     }
 
+    // Java-only module: turn off the Android Gradle Plugin's built-in Kotlin
+    // support, which otherwise adds the Kotlin standard library and its
+    // metadata files to the APK.
+    enableKotlin = false
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
