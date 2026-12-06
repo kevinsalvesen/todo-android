@@ -7,6 +7,17 @@ Android framework: no AndroidX, AppCompat, Material Components, Compose,
 Kotlin standard library or third-party libraries. Release builds are shrunk
 with R8 and unused resources are removed.
 
+## What it does
+
+- The start screen shows your lists with the number of open items. Tap
+  **New list** to add one; long-press a list to rename or delete it.
+- Tap a list to open it. Type in **Add an item** and press the keyboard's
+  done key to add an item (the keyboard stays open for the next one).
+- Tick an item to move it to the collapsible **Completed** section; untick
+  it there to move it back. Long-press an item to delete it.
+- Everything is saved after each change to one small private file, written
+  atomically with the framework's `AtomicFile`.
+
 | | |
 |---|---|
 | Language | Java 17 |
