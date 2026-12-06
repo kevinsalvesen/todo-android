@@ -18,7 +18,7 @@ import java.util.ArrayList;
 /**
  * One list: a field to add items, the open items, then a collapsible
  * Completed section. Ticking an item moves it to Completed; unticking a
- * completed item moves it back. Long-press an item to delete it.
+ * completed item moves it back. Long-press an item to rename or delete it.
  */
 public final class ListActivity extends Activity {
 
@@ -39,9 +39,8 @@ public final class ListActivity extends Activity {
         list = lists.get(index);
 
         int pad = Ui.dp(this, 16);
-        EditText input = new EditText(this);
+        EditText input = Ui.textInput(this);
         input.setHint(R.string.add_item);
-        input.setSingleLine(true);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
         input.setOnEditorActionListener((v, actionId, event) -> {
             String text = input.getText().toString().trim();
@@ -130,10 +129,36 @@ public final class ListActivity extends Activity {
             rows.post(this::render);
         });
         box.setOnLongClickListener(v -> {
-            confirmDelete(text, done);
+            showItemActions(text, done);
             return true;
         });
         rows.addView(box, params);
+    }
+
+    private void showItemActions(String text, boolean done) {
+        new AlertDialog.Builder(this)
+                .setTitle(text)
+                .setItems(new CharSequence[] {getText(R.string.rename), getText(R.string.delete)},
+                        (d, which) -> {
+                            if (which == 0) {
+                                rename(text, done);
+                            } else {
+                                confirmDelete(text, done);
+                            }
+                        })
+                .show();
+    }
+
+    private void rename(String text, boolean done) {
+        Ui.askText(this, R.string.rename_item, text, R.string.rename, name -> {
+            ArrayList<String> items = done ? list.done : list.open;
+            int index = items.indexOf(text);
+            if (index >= 0) {
+                items.set(index, name);
+                Store.save();
+                render();
+            }
+        });
     }
 
     private void confirmDelete(String text, boolean done) {

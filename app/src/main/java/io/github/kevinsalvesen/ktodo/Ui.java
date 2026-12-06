@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.os.Build;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -120,11 +121,23 @@ final class Ui {
         return button;
     }
 
+    /**
+     * A single-line text box whose keyboard starts each entry with a capital
+     * letter, as for a sentence.
+     */
+    static EditText textInput(Activity activity) {
+        EditText input = new EditText(activity);
+        input.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT);
+        input.setSingleLine(true);
+        return input;
+    }
+
     /** Asks for one line of text, for example a list name. */
     static void askText(Activity activity, int title, String initial, int action,
             TextCallback callback) {
-        EditText input = new EditText(activity);
-        input.setSingleLine(true);
+        EditText input = textInput(activity);
         input.setText(initial);
         input.setSelection(input.length());
         FrameLayout frame = new FrameLayout(activity);
