@@ -5,8 +5,6 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -15,7 +13,7 @@ import java.util.ArrayList;
 
 /**
  * Start screen: all lists with their number of open items. Tap a list to open
- * it, long-press it to rename or delete it, "New list" in the action bar adds
+ * it, long-press it to rename or delete it. "New list" in the title bar adds
  * one. Views are built in code rather than inflated from XML layouts, which
  * keeps the APK (Android Package) small and startup fast.
  */
@@ -33,10 +31,11 @@ public final class MainActivity extends Activity {
         rows.setOrientation(LinearLayout.VERTICAL);
         rows.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
         ScrollView scroll = new ScrollView(this);
-        scroll.setClipToPadding(false);
         scroll.addView(rows);
-        Ui.avoidSystemBars(scroll);
-        setContentView(scroll);
+
+        TextView newList = Ui.barButton(this, getText(R.string.new_list));
+        newList.setOnClickListener(v -> askNewList());
+        Ui.screen(this, getText(R.string.app_name), false, scroll, newList);
     }
 
     @Override
@@ -46,21 +45,12 @@ public final class MainActivity extends Activity {
         render();
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(R.string.new_list)
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS | MenuItem.SHOW_AS_ACTION_WITH_TEXT);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
+    private void askNewList() {
         Ui.askText(this, R.string.new_list, "", R.string.create, name -> {
             lists.add(new Store.TodoList(name));
             Store.save();
             open(lists.size() - 1);
         });
-        return true;
     }
 
     private void render() {

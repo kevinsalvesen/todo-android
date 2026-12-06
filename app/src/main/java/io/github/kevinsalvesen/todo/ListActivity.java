@@ -6,7 +6,6 @@ import android.graphics.Paint;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.MenuItem;
 import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -38,8 +37,6 @@ public final class ListActivity extends Activity {
             return;
         }
         list = lists.get(index);
-        setTitle(list.name);
-        getActionBar().setDisplayHomeAsUpEnabled(true);
 
         int pad = Ui.dp(this, 16);
         EditText input = new EditText(this);
@@ -64,24 +61,14 @@ public final class ListActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.addView(rows);
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(-1, -2);
         inputParams.setMargins(pad, pad / 2, pad, 0);
-        root.addView(input, inputParams);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        Ui.avoidSystemBars(root);
-        setContentView(root);
+        content.addView(input, inputParams);
+        content.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        Ui.screen(this, list.name, true, content, null);
         render();
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
     }
 
     private void render() {
