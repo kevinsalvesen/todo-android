@@ -39,9 +39,8 @@ public final class ListActivity extends Activity {
         list = lists.get(index);
 
         int pad = Ui.dp(this, 16);
-        EditText input = new EditText(this);
+        EditText input = Ui.textInput(this);
         input.setHint(R.string.add_item);
-        input.setSingleLine(true);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
         input.setOnEditorActionListener((v, actionId, event) -> {
             String text = input.getText().toString().trim();
